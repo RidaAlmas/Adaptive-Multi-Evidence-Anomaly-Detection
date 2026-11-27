@@ -1,0 +1,19 @@
+# Stage 2A Configuration: DINOv2 Feature Extraction & Normal Bottle Memory Bank
+product: "bottle"
+prompt: "bottle."
+dinov2_model: "facebook/dinov2-base"
+device: "auto"  # 'auto', 'cuda', or 'cpu'
+normalize_features: true
+memory_top_k: 5
+save_debug_crops: true
+
+# Grounding DINO localization settings
+box_threshold: 0.20
+text_threshold: 0.15
+crop_padding_ratio: 0.02
+
+# Paths relative to project root (or absolute)
+train_good_dir: "Adaptive_Anomaly_Project/data/train_good/bottle/train/good"
+test_samples_dir: "Adaptive_Anomaly_Project/data/samples"
+memory_bank_dir: "Adaptive_Anomaly_Project/models/bottle/memory_bank"
+visualizations_dir: "Adaptive_Anomaly_Project/outputs/stage2/visualizations"

@@ -1,0 +1,117 @@
+{
+    "model_architecture": "DINOv2-base + Grounding DINO + Normalizing Flow",
+    "calibrated_threshold": 0.45,
+    "baseline_threshold": 0.7649,
+    "weights": {
+        "memory": 0.4,
+        "flow": 0.35,
+        "grounding": 0.25
+    },
+    "evaluation_metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "confusion_matrix": [
+            [
+                4,
+                0
+            ],
+            [
+                1,
+                2
+            ]
+        ],
+        "samples_evaluated": 7
+    },
+    "normal_distribution": {
+        "memory_dist_mean": 0.5288001298904419,
+        "memory_dist_std": 0.1326475590467453,
+        "memory_dist_p95": 0.7170309662818908,
+        "memory_dist_max": 0.9195204973220825,
+        "flow_nll_mean": -61.105712890625,
+        "flow_nll_std": 1.9286599159240723,
+        "flow_nll_p95": -57.75956916809082,
+        "flow_nll_max": -54.819007873535156
+    },
+    "validation_results": [
+        {
+            "file": "good_bottle.png",
+            "ground_truth": "NORMAL",
+            "prediction": "NORMAL",
+            "fusion_score": 0.1196,
+            "scores": {
+                "memory": 0.1453,
+                "flow": 0.1757,
+                "grounding": 0.0
+            }
+        },
+        {
+            "file": "001.png",
+            "ground_truth": "NORMAL",
+            "prediction": "NORMAL",
+            "fusion_score": 0.6678,
+            "scores": {
+                "memory": 0.8365,
+                "flow": 0.6803,
+                "grounding": 0.3803
+            }
+        },
+        {
+            "file": "008.png",
+            "ground_truth": "NORMAL",
+            "prediction": "NORMAL",
+            "fusion_score": 0.6661,
+            "scores": {
+                "memory": 0.831,
+                "flow": 0.7168,
+                "grounding": 0.3314
+            }
+        },
+        {
+            "file": "009.png",
+            "ground_truth": "NORMAL",
+            "prediction": "NORMAL",
+            "fusion_score": 0.2518,
+            "scores": {
+                "memory": 0.1454,
+                "flow": 0.3286,
+                "grounding": 0.3145
+            }
+        },
+        {
+            "file": "broken_large_bottle.png",
+            "ground_truth": "ANOMALY",
+            "prediction": "ANOMALY",
+            "fusion_score": 0.6897,
+            "scores": {
+                "memory": 0.8651,
+                "flow": 0.7376,
+                "grounding": 0.342
+            }
+        },
+        {
+            "file": "broken_small_bottle.png",
+            "ground_truth": "ANOMALY",
+            "prediction": "NORMAL",
+            "fusion_score": 0.6224,
+            "scores": {
+                "memory": 0.7599,
+                "flow": 0.6574,
+                "grounding": 0.3533
+            }
+        },
+        {
+            "file": "contamination_bottle.png",
+            "ground_truth": "ANOMALY",
+            "prediction": "ANOMALY",
+            "fusion_score": 0.7469,
+            "scores": {
+                "memory": 0.8724,
+                "flow": 0.928,
+                "grounding": 0.2928
+            }
+        }
+    ]
+}

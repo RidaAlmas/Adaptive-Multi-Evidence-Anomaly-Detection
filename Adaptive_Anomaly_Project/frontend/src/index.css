@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  /* AEGIS Dark Surfaces */
+  --bg-app: #040810;
+  --bg-header: #050a14;
+  --bg-card: #09101a;
+  --bg-card-inner: #060b13;
+  --bg-card-hover: #0c1522;
+  --bg-input: #070d17;
+  
+  /* Precision Industrial Borders */
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-card: rgba(14, 165, 233, 0.13);
+  --border-card-hover: rgba(14, 165, 233, 0.28);
+  --border-cyan: rgba(34, 211, 238, 0.25);
+  --border-active: #0ea5e9;
+  
+  /* AEGIS Tech Accents */
+  --cyan-primary: #00e5ff;
+  --cyan-light: #38bdf8;
+  --cyan-muted: #0284c7;
+  --cyan-dark: #0369a1;
+  --cyan-glow: rgba(0, 229, 255, 0.16);
+  
+  --emerald-primary: #10b981;
+  --emerald-light: #34d399;
+  --emerald-glow: rgba(16, 185, 129, 0.16);
+  
+  --crimson-primary: #f43f5e;
+  --crimson-light: #fb7185;
+  --crimson-glow: rgba(244, 63, 94, 0.16);
+  
+  --amber-primary: #f59e0b;
+  --amber-light: #fbbf24;
+  
+  /* Text */
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  --text-cyan: #38bdf8;
+  
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+}
+
+/* Minimalist Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-app);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.3);
+}
+
+/* Industrial Card */
+.aegis-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 8px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  position: relative;
+}
+
+.aegis-card:hover {
+  border-color: var(--border-card-hover);
+}
+
+/* Blueprint Grid Inspection Viewport */
+.blueprint-grid {
+  background-color: #050a12;
+  background-image: 
+    linear-gradient(to right, rgba(14, 165, 233, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 165, 233, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Category Label */
+.aegis-category-label {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--cyan-light);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.aegis-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+}
+
+/* Monospace Badge */
+.badge-mono {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+
+/* Subtle Pulse */
+@keyframes softPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(1.08); }
+}
+
+.animate-pulse-glow {
+  animation: softPulse 2.5s infinite ease-in-out;
+}
